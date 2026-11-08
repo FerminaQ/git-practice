@@ -1,12 +1,15 @@
-function add(x,y) {
-    return x + y;
+const passing = 75
+function getCurrent() { }
+function getWeight() { }
+function getCurrent() {
+    return parseInt(prompt("Enter your current grade:"));
 }
-
-let num1 = parseInt(prompt("Type in a number.", "3"), 10);
-let num2 = parseInt(prompt("Type in another number.", "5"), 10);
-
-function add(x, y) {
-    return x + y
+function getWeight() {
+    return parseInt(prompt("Enter the weight of the final exam:"));
+function calculate(c, w) {
+    let finalScore = ((passing-(1-(50/100))*c)/(75/100))
+    let rounded = Math.round(finalScore)
+    return 'You must get a score of $(rounded)% to pass.'
 }
-
-alert( add(num1, num2) )
+alert (calculate(getCurrent(), getWeight() ))
+}
