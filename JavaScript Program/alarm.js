@@ -1,7 +1,8 @@
-const user = "Ken"
-
-function displayUser() {
-    console.log(user)
+function drinkCoffee() {
+    coffeesDrank -= 1
 }
 
-displayUser()
+let coffeesDrank = 4
+drinkCoffee()
+console.log(coffeesDrank)
+
