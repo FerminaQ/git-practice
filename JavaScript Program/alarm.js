@@ -1,7 +1,2 @@
-function drinkCoffee() {
-    let coffeesDrank = 3
-}
-
-drinkCoffee()
-console.log(coffeesDrank)
-
+console.log(message)
+let message = "Will this work?"
