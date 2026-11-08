@@ -1,2 +1,9 @@
-console.log(message)
-let message = "Will this work?"
+let time = 5
+const message = "Wake up!"
+for ( let i = 0; i <= time; i++) {
+    if ( i == time) {
+        setTimeout(alert, time*1000, message)}
+        else {
+            console.log( i )
+    }
+}
