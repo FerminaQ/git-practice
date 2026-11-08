@@ -1,12 +1,13 @@
-const course1 = {
 function Course(name, time, building, room) {
     this.name = name;
     this.time = time;
     this.building = building;
     this.room = room;
+
     this.getTime = function() {
         return this.name + " at " + this.time;
     };
+
     this.getLocation = function() {
         return this.building + ", " + this.room;
     };
