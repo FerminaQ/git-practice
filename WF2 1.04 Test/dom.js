@@ -1,12 +1,20 @@
 const $h2 = document.querySelector("h2");
+const $list = document.querySelector("ul");
+
 $h2.textContent = "Ken's To Do List";
+
 function addItem(text) {
-    let $item = document.createElement("li");
+    const $item = document.createElement("li");
     $item.textContent = text;
     $list.append($item);
-    addItem("Eat");
 }
-let $items = $list.getElementsByTagName("li");
+
 function removeItem(index) {
-    $items[index].remove();
+    const $items = $list.getElementsByTagName("li");
+
+    if ($items[index]) {
+        $items[index].remove();
+    }
 }
+addItem("Eat");
+
