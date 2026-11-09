@@ -16,5 +16,14 @@ function removeItem(index) {
         $items[index].remove();
     }
 }
+function strikeItem(index) {
+    const $items = $list.getElementsByTagName("li");
+
+    if ($items[index]) {
+        $items[index].setAttribute("class", "strike");
+    }
+    
+}
+
 addItem("Eat");
 
