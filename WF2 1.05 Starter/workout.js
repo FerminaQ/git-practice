@@ -1,8 +1,11 @@
 const $list = document.querySelector("#my-list");
 const $span = document.querySelector("span");
+const $addButton = document.querySelector("addBtn");
+$addButton.addEventListener("click", addItem);
 
 let $items = $list.getElementsByTagName("li");
 let num = $items.length;
+let $input = document.querySelector("#myInput");
 
 for (const item of $items) {
     item.addEventListener("click", function() {
@@ -23,9 +26,9 @@ function update() {
     }
 }
 
-function addItem(text) {
+function addItem() {
     let $item = document.createElement("li");
-    $item.textContent = text;
+    $item.textContent = $input.value;
 
     $list.addEventListener("click", function() {
         strikeItem(Array.from($items).indexOf($item));
