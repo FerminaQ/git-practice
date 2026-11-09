@@ -1,37 +1,52 @@
-const $list = document.querySelector("#my-list")
+const $list = document.querySelector("#my-list");
+const $span = document.querySelector("span");
 
-const $span = document.querySelector("span")
+let $items = $list.getElementsByTagName("li");
+let num = $items.length;
 
-let $items = $list.getElementsByTagName("li")
+for (const item of $items) {
+    item.addEventListener("click", function() {
+        strikeItem(Array.from($items).indexOf(item));
+    });
+}
 
-let num = $items.length
+update();
 
-update()
+function update() {
+    let $strikes = $list.querySelectorAll("li.strike");
+    let remaining = num - $strikes.length;
 
-function update(){
-    let $strikes = document.querySelectorAll(".strike")
-    let remaining = num - $strikes.length
-    $span.textContent = `(${remaining} left!)`
-    if(remaining == 0){
-        setTimeout( alert, 500, "Way to go Ken!")
+    $span.textContent = `(${remaining} left!)`;
+
+    if(num > 0 && remaining == 0) {
+        setTimeout(alert, 500, "Way to go Ken!");
     }
 }
 
-function addItem(text){
-    let $item = document.createElement("li")
-    $item.textContent = text
-    $list.append($item)
-    num += 1
-    update()
+function addItem(text) {
+    let $item = document.createElement("li");
+    $item.textContent = text;
+
+    $list.addEventListener("click", function() {
+        strikeItem(Array.from($items).indexOf($item));
+    });
+       
+    $list.append($item);
+    num += 1;
+    update();
 }
 
-function removeItem(index){
-    $items[index].remove()
-    num -= 1
-    update()
+function removeItem(index) {
+    if ($items[index]) {
+        $items[index].remove();
+        num -= 1;
+        update();
+    }
 }
 
-function strikeItem(index){
-    $items[index].classList.toggle("strike")
-    update()
+function strikeItem(index) {
+    if ($items[index]) {
+        $items[index].classList.toggle("strike");
+        update();
+    }
 }
